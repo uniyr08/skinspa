@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skin Spa New York — Weekly Performance Report</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#faf8f9;color:#1a1a2e}
+
+    .header{background:linear-gradient(135deg,#1a0a1e 0%,#3a1040 60%,#5c1a4a 100%);color:#fff;padding:48px 60px 40px;display:flex;justify-content:space-between;align-items:flex-end}
+    .header h1{font-size:30px;font-weight:800;letter-spacing:-0.5px}
+    .header .sub{margin-top:6px;color:#e8b4d0;font-size:15px}
+    .header-right{text-align:right;color:#e8b4d0;font-size:14px;line-height:1.8}
+    .header-right strong{color:#fff}
+    .header-badge{display:inline-block;background:rgba(255,255,255,0.12);color:#f0d0e4;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-top:10px;border:1px solid rgba(255,255,255,0.2)}
+
+    .container{max-width:1120px;margin:0 auto;padding:40px 24px 80px}
+
+    .section-label{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#8a4070;margin-bottom:14px;margin-top:48px}
+
+    .banner{border-radius:12px;padding:28px 36px;margin-top:16px;display:flex;gap:18px;align-items:flex-start}
+    .banner.dark{background:linear-gradient(135deg,#1a0a1e,#3a1040);color:#fff}
+    .banner.success{background:#0d2d1f;color:#fff}
+    .banner.rose{background:linear-gradient(135deg,#2d0a1a,#4a1535);color:#fff}
+    .banner .icon{font-size:30px;flex-shrink:0;margin-top:2px}
+    .banner h2{font-size:20px;font-weight:700;margin-bottom:8px}
+    .banner p{font-size:14px;line-height:1.8;color:#e8b4d0}
+    .banner.success p{color:#86efac}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+    .card{background:#fff;border-radius:12px;padding:24px 22px 20px;border:1px solid #ead0df}
+    .card.highlight{background:#fdf0f7;border-color:#d4a0bf}
+    .card.success{background:#f0fdf4;border-color:#86efac}
+    .card .lbl{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8a4070;margin-bottom:10px}
+    .card .val{font-size:36px;font-weight:800;color:#1a0a1e;line-height:1}
+    .card .val.green{color:#16a34a}
+    .card .val.rose{color:#9d174d}
+    .card .hint{font-size:13px;color:#6b506a;margin-top:6px}
+    .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:8px}
+    .badge.up{background:#fce7f3;color:#9d174d}
+    .badge.green{background:#dcfce7;color:#16a34a}
+    .badge.neutral{background:#f3e8ff;color:#6b21a8}
+
+    .tbl-wrap{background:#fff;border-radius:12px;border:1px solid #ead0df;overflow:hidden;margin-top:16px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    thead tr{background:#fdf0f7}
+    thead th{text-align:left;padding:13px 18px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a4070;border-bottom:1px solid #ead0df}
+    tbody tr{border-bottom:1px solid #fce7f3}
+    tbody tr:last-child{border-bottom:none}
+    tbody td{padding:13px 18px;color:#1a0a1e;font-size:14px}
+    .tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
+    .tag-green{background:#dcfce7;color:#16a34a}
+    .tag-rose{background:#fce7f3;color:#9d174d}
+    .tag-purple{background:#f3e8ff;color:#6b21a8}
+    .tag-amber{background:#fff7ed;color:#c2410c}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    @media(max-width:680px){.two-col{grid-template-columns:1fr}}
+    .panel{background:#fff;border-radius:12px;border:1px solid #ead0df;padding:24px}
+    .panel h3{font-size:15px;font-weight:700;color:#1a0a1e;margin-bottom:16px}
+    .litem{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #fce7f3;font-size:14px;line-height:1.6}
+    .litem:last-child{border-bottom:none}
+    .dot{width:8px;height:8px;border-radius:50%;background:#8a4070;margin-top:6px;flex-shrink:0}
+    .dot.green{background:#16a34a}
+    .dot.rose{background:#9d174d}
+    .dot.amber{background:#b45309}
+
+    /* CALL STATS */
+    .call-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    @media(max-width:600px){.call-grid{grid-template-columns:1fr}}
+    .call-card{background:#fff;border-radius:12px;border:1px solid #ead0df;padding:22px;text-align:center}
+    .call-card .icon{font-size:28px;margin-bottom:10px}
+    .call-card .cv{font-size:38px;font-weight:800;color:#1a0a1e}
+    .call-card .cv.green{color:#16a34a}
+    .call-card .cv.rose{color:#9d174d}
+    .call-card .cl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a4070;margin-top:6px}
+    .call-card .detail{font-size:13px;color:#6b506a;margin-top:6px;line-height:1.5}
+
+    /* WEBSITE CALLOUT */
+    .site-box{background:#fff;border-radius:12px;border:1px solid #ead0df;overflow:hidden;margin-top:16px}
+    .site-box-header{background:linear-gradient(135deg,#1a0a1e,#3a1040);padding:16px 28px;display:flex;align-items:center;gap:12px}
+    .site-box-header span.title{color:#fff;font-size:15px;font-weight:700}
+    .site-box-body{padding:24px 28px}
+
+    /* NEXT STEPS */
+    .next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+    .ncard{background:#fff;border:1px solid #ead0df;border-radius:12px;padding:22px}
+    .ncard .num{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8a4070;margin-bottom:10px}
+    .ncard h4{font-size:15px;font-weight:700;color:#1a0a1e;margin-bottom:8px}
+    .ncard p{font-size:13px;color:#6b506a;line-height:1.65}
+
+    /* WIN CARDS */
+    .win-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    @media(max-width:600px){.win-grid{grid-template-columns:1fr}}
+    .win-card{background:linear-gradient(135deg,#0d2d1f,#1a4a30);border-radius:12px;padding:24px 28px;color:#fff}
+    .win-card .service{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#86efac;margin-bottom:8px}
+    .win-card h4{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+    .win-card p{font-size:13px;color:#86efac;line-height:1.65}
+    .win-card .location-tag{display:inline-block;background:rgba(255,255,255,0.12);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-top:10px}
+
+    .footer{background:linear-gradient(135deg,#1a0a1e,#3a1040);color:#e8b4d0;text-align:center;padding:24px;font-size:13px;margin-top:60px}
+    .footer strong{color:#fff}
+
+    .divider-line{height:1px;background:#ead0df;margin-top:8px;margin-bottom:0}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>Skin Spa New York</h1>
+    <div class="sub">Weekly Performance Report — Click Thrive Marketing</div>
+    <div class="header-badge">Google Ads Account · All Locations</div>
+  </div>
+  <div class="header-right">
+    <strong>Report Period</strong> March 21–27, 2026<br>
+    Prepared for client review — March 27, 2026
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HEADLINE STORY -->
+  <div class="section-label">This Week's Story</div>
+  <div class="banner dark">
+    <div class="icon">🌿</div>
+    <div>
+      <h2>Expanding Beyond Branded — The Strategy Is Delivering</h2>
+      <p>This week marks a meaningful step in the evolution of Skin Spa's Google Ads account. For a long time, the account relied primarily on branded search traffic — people already searching for Skin Spa by name. While that drives results, it doesn't grow the business. Our focus this period has been deliberately shifting toward new customer acquisition — specifically for Laser Hair Removal and HydraFacial — the two services with the highest potential for scalable, repeatable bookings. The early signals are encouraging. PMAX is now capturing net-new customers who have never searched for Skin Spa before, and the branded campaigns continue to deliver strong inbound call volume and booking value.</p>
+    </div>
+  </div>
+
+  <!-- ACCOUNT KPIs -->
+  <div class="section-label">Account Performance This Week</div>
+  <div class="cards">
+    <div class="card highlight">
+      <div class="lbl">Total Spend</div>
+      <div class="val rose">$4,326</div>
+      <div class="hint">Across all active campaigns</div>
+      <span class="badge neutral">Week of Mar 21–27</span>
+    </div>
+    <div class="card highlight">
+      <div class="lbl">Conversion Value</div>
+      <div class="val rose">$4,982</div>
+      <div class="hint">Bookings + cart completions tracked</div>
+      <span class="badge up">↑ Value generated</span>
+    </div>
+    <div class="card highlight">
+      <div class="lbl">Conversions</div>
+      <div class="val">27</div>
+      <div class="hint">Tracked across all conversion types</div>
+      <span class="badge neutral">Calls + web + bookings</span>
+    </div>
+    <div class="card highlight">
+      <div class="lbl">Phone Calls</div>
+      <div class="val">20</div>
+      <div class="hint">14 received · 6 missed</div>
+      <span class="badge up">Strong inbound demand</span>
+    </div>
+  </div>
+
+  <!-- PMAX NEW CUSTOMER WINS -->
+  <div class="section-label">New Customer Wins — PMAX Delivering What We Set Out To Do</div>
+  <div class="banner rose">
+    <div class="icon">✨</div>
+    <div>
+      <h2>PMAX Is Now Acquiring Customers Outside the Branded Bubble</h2>
+      <p>When we excluded branded terms from the PMAX campaign, the goal was clear — stop letting PMAX take credit for people already searching for Skin Spa, and redirect that intelligence toward finding brand-new customers. This week that strategy produced its first concrete results. Two new customer conversions were recorded for the exact services we targeted: Laser Hair Removal and HydraFacial. These are people with no prior Skin Spa intent — found through PMAX's audience intelligence, brought in through the right service, at the right location.</p>
+    </div>
+  </div>
+
+  <div class="win-grid">
+    <div class="win-card">
+      <div class="service">🔬 New Service Conversion</div>
+      <h4>Laser Hair Removal</h4>
+      <p>A new customer converted through PMAX for Laser Hair Removal — a high-LTV service that, once a client begins a treatment series, brings them back for multiple sessions. This is exactly the type of acquisition the campaign was built for.</p>
+      <span class="location-tag">📍 Tribeca, New York</span>
+    </div>
+    <div class="win-card">
+      <div class="service">💧 New Service Conversion</div>
+      <h4>HydraFacial</h4>
+      <p>A net-new HydraFacial booking generated through PMAX in Boston — a client who had no prior search intent for Skin Spa by name. This demonstrates that the campaign is finding the right audience in a new market, not recycling existing demand.</p>
+      <span class="location-tag">📍 Boston</span>
+    </div>
+  </div>
+
+  <!-- CALL PERFORMANCE -->
+  <div class="section-label">Phone Call Performance — Strong Inbound Demand</div>
+  <div class="call-grid">
+    <div class="call-card">
+      <div class="icon">📞</div>
+      <div class="cv">20</div>
+      <div class="cl">Total Calls This Week</div>
+      <div class="detail">Inbound calls generated across New York and Boston branded campaigns</div>
+    </div>
+    <div class="call-card">
+      <div class="icon">✅</div>
+      <div class="cv green">14</div>
+      <div class="cl">Calls Answered</div>
+      <div class="detail">Connected conversations with active prospects — 70% answer rate this week</div>
+    </div>
+    <div class="call-card">
+      <div class="icon">☎️</div>
+      <div class="cv rose">6</div>
+      <div class="cl">Missed Calls</div>
+      <div class="detail">Warm leads that went unanswered — highest volume between 14:00 and 17:00</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px; border-left:4px solid #8a4070;">
+    <div class="litem">
+      <div class="dot green"></div>
+      <div>The busiest call window this week was <strong>14:00 – 17:00</strong> across both New York and Boston. The majority of answered calls fell in this window, as did several of the missed ones. Ensuring front desk coverage during this window consistently will directly improve lead capture rate from ads.</div>
+    </div>
+    <div class="litem">
+      <div class="dot green"></div>
+      <div>New York Branded drove <strong>16 calls</strong> this week — 11 answered, 5 missed. Boston Branded drove <strong>4 calls</strong> — 3 answered, 1 missed. Both campaigns are actively pulling in prospects who are ready to book.</div>
+    </div>
+    <div class="litem">
+      <div class="dot rose"></div>
+      <div>The 6 missed calls represent warm, ad-driven prospects — people who searched, saw the ad, and dialled. These are not cold leads. We will continue monitoring call timestamps and can provide a breakdown of missed call windows to help the team align staffing with peak demand hours.</div>
+    </div>
+  </div>
+
+  <!-- WEBSITE AUDIT SECTION -->
+  <div class="section-label">Website — Proactive Audit & Resolution</div>
+  <div class="site-box">
+    <div class="site-box-header">
+      <span style="font-size:20px;">🔍</span>
+      <span class="title">Technical Issues Identified, Flagged, and Fixed</span>
+    </div>
+    <div class="site-box-body">
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:0;margin-bottom:22px;">
+        <div style="padding-right:28px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8a4070;margin-bottom:12px;">What We Found</div>
+          <div class="litem" style="border-color:#fce7f3;">
+            <div class="dot rose"></div>
+            <div>The primary booking CTA — "Book Now" — was pointing to a broken anchor link sitewide. Clicking it from any page resulted in no action — the booking journey was interrupted at the most critical point.</div>
+          </div>
+          <div class="litem" style="border-color:#fce7f3;">
+            <div class="dot rose"></div>
+            <div>Multiple location pages contained unpublished template placeholder content — live and indexed, presenting an unfinished experience to anyone landing from an ad.</div>
+          </div>
+          <div class="litem" style="border-bottom:none;">
+            <div class="dot rose"></div>
+            <div>Promotional codes were displaying inconsistently across pages — different discounts appearing at different entry points, creating confusion at the point of purchase decision.</div>
+          </div>
+        </div>
+        <div style="background:#ead0df;"></div>
+        <div style="padding-left:28px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#16a34a;margin-bottom:12px;">Status — Resolved ✓</div>
+          <div class="litem" style="border-color:#fce7f3;">
+            <div class="dot green"></div>
+            <div>The audit findings were documented and shared directly with the Skin Spa development team. Issues were identified, escalated, and resolved. The website is now functioning correctly.</div>
+          </div>
+          <div class="litem" style="border-color:#fce7f3;">
+            <div class="dot green"></div>
+            <div>Booking flows are now live and operational across all location pages. The path from ad click to confirmed booking is fully intact.</div>
+          </div>
+          <div class="litem" style="border-bottom:none;">
+            <div class="dot green"></div>
+            <div>With the website restored, the campaigns can now accumulate clean conversion data — free from the signal disruption caused by the broken booking journey.</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#fdf0f7;border-radius:8px;padding:16px 20px;font-size:14px;color:#1a0a1e;line-height:1.75;border-left:4px solid #8a4070;">
+        <strong>Why this matters for performance:</strong> During the period when these issues were live, ad clicks were landing on pages where the conversion path was broken. Users who were ready to book had no functioning route to do so — these visits could not convert regardless of ad quality or budget. This is a key contributing factor to the conversion variance observed during that window. Now that it is resolved, the account is positioned to convert traffic cleanly, and we expect the algorithm to re-stabilise and strengthen over the coming 1–2 weeks.
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE DID -->
+  <div class="section-label">What We Did This Week</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Why</th>
+          <th>Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Excluded branded search terms from PMAX campaign</td>
+          <td>Redirect PMAX intelligence from recycling branded demand toward discovering net-new audiences</td>
+          <td>PMAX began converting for new services — Laser Tribeca and HydraFacial Boston both recorded first conversions</td>
+        </tr>
+        <tr>
+          <td>Paused a separate PMAX campaign that was competing internally</td>
+          <td>Consolidate signal and budget into the strongest-performing PMAX asset group structure</td>
+          <td>Cleaner data flow, less internal auction competition — stronger algorithm signals going forward</td>
+        </tr>
+        <tr>
+          <td>Launched dedicated Search campaigns for Laser Hair Removal and HydraFacial</td>
+          <td>Capture high-intent service-specific searches that branded campaigns cannot efficiently serve</td>
+          <td>Campaigns live and building impression share — early learning phase underway</td>
+        </tr>
+        <tr>
+          <td>Conducted proactive website audit across all pages and location entries</td>
+          <td>Identified that broken landing page elements were disrupting the conversion path for ad traffic</td>
+          <td>Issues documented, escalated to dev team, and resolved — booking flow fully restored</td>
+        </tr>
+        <tr>
+          <td>Monitored call detail reports across New York and Boston branded campaigns</td>
+          <td>Ensure call conversion data is accurate and identify missed lead patterns</td>
+          <td>20 total calls tracked — peak window 14:00–17:00 flagged for coverage optimisation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROAD AHEAD -->
+  <div class="section-label">Where We Go From Here</div>
+  <div class="banner success">
+    <div class="icon">🚀</div>
+    <div>
+      <h2>The Foundation Is Set — Now We Scale</h2>
+      <p>Branded traffic is stable and converting. PMAX is now acquiring new customers for the services that matter most. The website is clean and the conversion path is working. This is the moment where the account moves from setup and correction into structured growth. The next phase is about scaling what is already proving to work — more locations, more service coverage, and deeper optimisation of the signals the algorithm has started building.</p>
+    </div>
+  </div>
+
+  <div class="next-grid" style="margin-top:16px;">
+    <div class="ncard">
+      <div class="num">Priority 01</div>
+      <h4>Scale New Customer Acquisition</h4>
+      <p>PMAX has produced its first new-customer conversions for Laser and HydraFacial. We will now let the algorithm compound on these signals — feeding it more data, refining audience inputs, and expanding reach across all active locations.</p>
+    </div>
+    <div class="ncard">
+      <div class="num">Priority 02</div>
+      <h4>Build on Laser & HydraFacial Search</h4>
+      <p>The dedicated Search campaigns for these two services are in their early learning phase. We will monitor search term quality, refine match types, and push budget toward the highest-converting query patterns as data builds.</p>
+    </div>
+    <div class="ncard">
+      <div class="num">Priority 03</div>
+      <h4>Protect & Grow Branded Performance</h4>
+      <p>New York and Boston branded campaigns continue to drive strong call volume and booking value. We will maintain and optimise these while ensuring they are not cannibalising the new customer campaigns we are scaling.</p>
+    </div>
+    <div class="ncard">
+      <div class="num">Priority 04</div>
+      <h4>Close the Missed Call Gap</h4>
+      <p>6 missed calls this week — all warm, ad-driven leads. We will share the call timestamp breakdown with the team to align front desk coverage with peak demand windows, particularly 14:00 – 17:00 across both markets.</p>
+    </div>
+    <div class="ncard">
+      <div class="num">Priority 05</div>
+      <h4>Monitor Algorithm Recovery</h4>
+      <p>Following the website issues that disrupted the conversion path, the account's learning phase was affected. With everything now resolved, we will track the pace of algorithm re-stabilisation closely over the next 1–2 weeks.</p>
+    </div>
+    <div class="ncard">
+      <div class="num">Priority 06</div>
+      <h4>Expand Service & Location Coverage</h4>
+      <p>With the core strategy validated across New York and Boston, we are positioned to bring the same new-customer acquisition approach to additional services and locations — building a compounding growth engine across the full Skin Spa network.</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section-label">The Bottom Line</div>
+  <div class="panel" style="border-left:4px solid #8a4070;margin-top:16px;">
+    <h3 style="margin-bottom:16px;">Summary for the Week</h3>
+    <div class="litem">
+      <div class="dot green"></div>
+      <div><strong>The strategy is working.</strong> We moved away from relying entirely on branded traffic and the PMAX campaign responded — delivering new customer conversions for Laser Hair Removal in Tribeca and HydraFacial in Boston. These are exactly the outcomes we set out to achieve.</div>
+    </div>
+    <div class="litem">
+      <div class="dot green"></div>
+      <div><strong>Inbound demand is strong.</strong> 20 calls generated this week. 14 answered, meaningful booking conversations happening. The branded campaigns are doing their job and the call data confirms that Skin Spa remains a top-of-mind brand for its target audience in both markets.</div>
+    </div>
+    <div class="litem">
+      <div class="dot green"></div>
+      <div><strong>The website issue is behind us.</strong> We identified and surfaced a technical problem that was quietly blocking conversions. It has been fixed. The account can now convert traffic cleanly and the algorithm can build reliable data — something it was unable to do during the affected period.</div>
+    </div>
+    <div class="litem">
+      <div class="dot"></div>
+      <div><strong>We are entering the growth phase.</strong> Branded is stable. PMAX is acquiring new customers. The two new service campaigns are live and learning. The next 30 days will be about compounding on what has already started working — and scaling it across the full network.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Prepared by <strong>Click Thrive Marketing LLC</strong> &nbsp;|&nbsp; Client Review — March 27, 2026 &nbsp;|&nbsp; Confidential — For Client Use Only
+</div>
+
+</body>
+</html>
